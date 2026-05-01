@@ -1,0 +1,28 @@
+@startuml
+actor Usuario
+participant View
+participant Controller
+participant Service
+participant Repository
+database SQLite
+
+Usuario -> View : solicita_consulta(id)
+View -> Controller : request_consulta(id)
+
+Controller -> Service : consultar_usuario(id)
+Service -> Repository : buscar_por_id(id)
+Repository -> SQLite : SELECT
+
+SQLite --> Repository : dados_usuario
+Repository --> Service : usuario
+Service --> Controller : usuario
+
+alt Usuario Encontrado
+    Controller --> View : resposta(usuario)
+    View --> Usuario : exibe dados do usuário
+else Usuario não Encontrado
+    Controller --> View : erro "Não encontrado"
+    View --> Usuario : exibe mensagem de erro
+end
+
+@enduml

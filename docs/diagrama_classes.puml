@@ -1,0 +1,46 @@
+@startuml
+
+class Usuario {
+    id: int
+    nome: str
+    email: str
+    telefone: str
+    cidade: str
+}
+
+class UsuarioView {
+    +mostrar_menu()
+    +obter_dados_usuario()
+    +mostrar_usuarios()
+    +mostrar_mensagem()
+}
+
+class UsuarioViewWeb {
+    +run()
+}
+
+class UsuarioController {
+    +request_consulta(id)
+    +listar_usuarios()
+    +criar_usuario_web(nome, email, telefone, cidade)
+}
+
+class UsuarioService {
+    +criar_usuario(nome, email, telefone, cidade)
+    +listar_usuarios()
+    +consultar_usuario(id)
+}
+
+class UsuarioRepository {
+    +salvar(usuario)
+    +listar()
+    +buscar_por_id(id)
+}
+
+UsuarioView --> UsuarioController
+UsuarioViewWeb --> UsuarioController
+UsuarioController --> UsuarioService
+UsuarioService --> UsuarioRepository
+UsuarioService --> Usuario
+
+@enduml
